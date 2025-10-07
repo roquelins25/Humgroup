@@ -1,0 +1,23 @@
+table D_Empresa
+	lineageTag: 450fdf33-4df9-4634-ae48-c87f06287e88
+
+	column EMPRESA
+		lineageTag: c32757e3-adac-486b-b428-d6272c38e558
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[EMPRESA]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Empresa = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[EMPRESA] )
+				VAR vSET = VALUES( 'Setembro/25'[EMPRESA] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = 6687f1f732144e978463ce7367ced845
+

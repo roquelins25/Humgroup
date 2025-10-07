@@ -1,0 +1,23 @@
+table D_COD
+	lineageTag: 210768e8-aaf2-4bfb-a331-b00a55b65d3d
+
+	column COD
+		lineageTag: 91d5e088-9514-4e3e-8f0c-7bea9c61cca8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[COD]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_COD = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[COD] )
+				VAR vSET = VALUES( 'Setembro/25'[QTD] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = 4453947832534aef85be02230ad4d731
+

@@ -1,0 +1,44 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Humgroup
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup Tech
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup Total
+
+	annotation PBI_QueryGroupOrder = 2
+
+annotation PBI_QueryOrder = ["Consulta2025","Fev/25","Março/25","Abril/25","Maio/25","Junho/25","Julho/25","Agosto/25","T_Março/25","T_Abril/25","T_Maio/25","T_Junho/25","T_Julho/25","T_Agosto/25","T_2025","_Medidas","Dez/24","Setembro/25","H_2025","Metas","DataAtualização"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
+
+ref table 'CALENDARIO DAX'
+ref table _Medidas
+ref table Setembro/25
+ref table Agosto/25
+ref table D_Area
+ref table D_COD
+ref table D_Empresa
+ref table D_Responsavel
+ref table D_Tipo
+ref table Metas
+ref table DateTableTemplate_d3e3297c-867f-4bfb-aae2-5edf8f23b059
+ref table LocalDateTable_c3f2b513-ee7b-4e9b-b740-b22f20d6c5f6
+ref table D_Cargo
+ref table DataAtualização
+ref table LocalDateTable_6822cbf2-1efa-4786-859b-3d15c1621133
+
+ref cultureInfo pt-BR
+

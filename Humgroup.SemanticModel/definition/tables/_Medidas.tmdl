@@ -1,0 +1,143 @@
+table _Medidas
+	lineageTag: 47af62e7-c91c-43cf-ba47-f906feef2d36
+
+	measure '$ Total Previsto' =
+			
+			VAR vSET =  CALCULATE( SUM( 'Setembro/25'[PREVISTO] ) , USERELATIONSHIP( 'Setembro/25'[COMPETENCIA] , 'CALENDARIO DAX'[Date] ) )
+			VAR vAGOS = CALCULATE( SUM( 'Agosto/25'[PREVISTO] ) , USERELATIONSHIP( 'Agosto/25'[COMPETENCIA] , 'CALENDARIO DAX'[Date] ) )
+			
+			RETURN
+			vSET + vAGOS
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: eac3a120-a42e-4aa2-8b6c-5d6c3ba747b4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '# Total de Vagas' =
+			
+			VAR vset = CALCULATE( COUNTROWS( 'Setembro/25' ), USERELATIONSHIP( 'CALENDARIO DAX'[Date], 'Setembro/25'[COMPETENCIA] ) )
+			VAR vAgos = CALCULATE( COUNTROWS( 'Agosto/25' ) , USERELATIONSHIP( 'CALENDARIO DAX'[Date], 'Agosto/25'[COMPETENCIA] ) )
+			
+			RETURN
+			vset + vAgos
+		formatString: 0
+		lineageTag: 1a2c738b-d209-4e9a-83f5-2a92548b76c0
+
+	measure '$ Tick Medio' =
+			
+			DIVIDE( [$ Total Previsto], [# Total de Vagas], 0 )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ac30a13e-aca5-463b-903a-a67d6b9525e5
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '$ Total Fat' =
+			
+			VAR vSET = SUM( 'Setembro/25'[FATURADO] )
+			VAR vAGOS = SUM( 'Agosto/25'[FATURADO] )
+			
+			RETURN
+			vSET + vAGOS
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 2fe6a7be-2c70-4004-ac4b-a5256a119f45
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '$ Metas' =
+			
+			IF(
+			    ISINSCOPE( D_COD[COD] ), BLANK() ,
+			        SUM( Metas[META] )
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: e7ec98d4-8538-4fb1-b850-6695eb556671
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure '% vs Meta Previsto' =
+			
+			DIVIDE( [$ Total Previsto] - [$ Metas], [$ Metas], 0 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9623d345-2bc7-4eba-b0e5-8ab5ada648aa
+
+	measure '% vs Meta Realizado' =
+			
+			DIVIDE( [$ Total Fat] - [$ Metas], [$ Metas], 0 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a2a2351e-7a49-4d34-ac2a-7792a687c3ef
+
+	measure '% vs Previsto' =
+			
+			IF(
+			    ISBLANK( [$ Total Previsto] ), BLANK() ,
+			    DIVIDE( [$ Total Fat] - [$ Total Previsto], [$ Total Previsto], 0 )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 46a68ba9-2238-4f92-9bda-6068485effe7
+
+	measure '$ Metas Semana' =
+			
+			VAR vSEMANA = 4
+			VAR vRESULT = DIVIDE( [$ Metas] , vSEMANA, 0 )
+			RETURN
+			vRESULT
+		formatString: 0
+		lineageTag: cd13e521-e308-4394-965d-95721d111992
+
+	measure 'MAX Data Abertura' =
+			
+			VAR vSET = MAX( 'Setembro/25'[DATABERTURA] )
+			VAR vAGO = MAX( 'Agosto/25'[DATAABERTURA] )
+			
+			RETURN
+			vSET + vAGO
+		formatString: Short Date
+		lineageTag: 7a6cfe08-19a1-44c9-b510-7f92455dd9dc
+
+	measure 'MAX Data Prevista' =
+			
+			VAR vSET = MAX( 'Setembro/25'[DATAFECHAMENTO] )
+			VAR vAGO = MAX( 'Agosto/25'[DATAFECHAMENTO] )
+			
+			RETURN
+			vSET + vAGO
+		formatString: Short Date
+		lineageTag: 41c2a255-9b21-4b09-813e-46f69978b489
+
+	measure diff = ```
+			
+			VAR vTABELA = 
+			MAXX(
+			SUMMARIZE(
+			    D_COD,
+			    D_COD[COD],
+			    "@DIAS", (VAR vSET = MAX('Setembro/25'[Diff] )
+			              VAR vAGO = MAX('Setembro/25'[Diff] )
+			              RETURN
+			              vSET + vAGO )
+			), [@DIAS] )
+			
+			RETURN
+			vTABELA
+			```
+		formatString: 0
+		lineageTag: 91c22e45-6f60-4956-9f55-44aa32f09e5d
+
+	measure Medida = DATEDIFF( [diff], [MAX Data Abertura], DAY )
+		formatString: 0
+		lineageTag: 8e952f6d-55b7-4754-a826-d2a63a1cf54b
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegação
+

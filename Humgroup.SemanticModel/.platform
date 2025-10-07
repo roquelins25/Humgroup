@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Humgroup"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8d4cd4fd-789f-4bf6-b509-f2ded617436d"
+  }
+}

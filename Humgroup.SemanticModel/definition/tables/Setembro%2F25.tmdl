@@ -1,0 +1,180 @@
+table Setembro/25
+	lineageTag: 5954f26e-8354-4bef-b77d-474a6ad46067
+
+	column AREA
+		dataType: string
+		lineageTag: 9a0735b4-396d-486c-b75b-fa356d7834e5
+		summarizeBy: none
+		sourceColumn: AREA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO
+		dataType: string
+		lineageTag: 5072ace5-d639-40fb-8d7e-a5303095e21a
+		summarizeBy: none
+		sourceColumn: TIPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD
+		dataType: string
+		lineageTag: 07f581b5-8507-49dc-af4b-3542cfc72d10
+		summarizeBy: none
+		sourceColumn: COD
+
+		annotation SummarizationSetBy = Automatic
+
+	column QTD
+		dataType: double
+		lineageTag: 08a9899e-ffeb-4ead-8fbd-e1777fc1d355
+		summarizeBy: sum
+		sourceColumn: QTD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PREVISTO
+		dataType: double
+		lineageTag: b1148742-1b34-44bb-a891-19519d49f9b6
+		summarizeBy: sum
+		sourceColumn: PREVISTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CARGO
+		dataType: string
+		lineageTag: 7dc9253f-bb4e-4e91-9a4f-e241d6d1c09f
+		summarizeBy: none
+		sourceColumn: CARGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMPRESA
+		dataType: string
+		lineageTag: e46ac01f-1602-4b9c-ac5d-7f419e7440e4
+		summarizeBy: none
+		sourceColumn: EMPRESA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESPONSAVEL
+		dataType: string
+		lineageTag: 88f2fe45-2db6-4bae-9599-5439542dbff6
+		summarizeBy: none
+		sourceColumn: RESPONSAVEL
+
+		annotation SummarizationSetBy = Automatic
+
+	column DATABERTURA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b448e709-c16f-48f6-bc1d-0b45431761ac
+		summarizeBy: none
+		sourceColumn: DATABERTURA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DATAFECHAMENTO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b0e4b4f-7167-4bc3-83d5-87c299b8f657
+		summarizeBy: none
+		sourceColumn: DATAFECHAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CANDIDATO
+		dataType: string
+		lineageTag: c66c8e50-0756-4687-8fc7-137b4c8b9725
+		summarizeBy: none
+		sourceColumn: CANDIDATO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACEITE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9b756d1f-fc96-43f3-8581-564a2c70fce0
+		summarizeBy: none
+		sourceColumn: ACEITE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SALARIO
+		dataType: double
+		lineageTag: 3c6a4f71-ded6-4631-9d2a-4cd4c945ceeb
+		summarizeBy: sum
+		sourceColumn: SALARIO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FATURADO
+		dataType: double
+		lineageTag: 5f79d819-5c52-4ab8-8330-807ab2d58df4
+		summarizeBy: sum
+		sourceColumn: FATURADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 09ef4581-c7fb-471b-b3ae-cd3cd878e475
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Diff =
+			
+			DATEDIFF( 'Setembro/25'[ACEITE], 'Setembro/25'[DATABERTURA] , DAY )
+		formatString: 0
+		lineageTag: feaae4b5-7774-4f93-bed3-d96223925981
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Setembro/25 = m
+		mode: import
+		queryGroup: Humgroup
+		source =
+				let
+				    Fonte = Consulta2025,
+				    #"Linhas Filtradas" = Table.SelectRows(Fonte, each ([Name] = "Talent e Tech - Agosto e Setembro.xlsx")),
+				    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Table", each Excel.Workbook([Content],true){[Name="Setembro"]}[Data]),
+				    #"Table Expandido" = Table.ExpandTableColumn(#"Personalização Adicionada", "Table", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26", "Column27", "Column28", "Column29", "Column30", "Column31", "Column32", "Column33", "Column34", "Column35", "Column36", "Column37", "Column38", "Column39", "Column40", "Column41", "Column42"}, {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23", "Column24", "Column25", "Column26", "Column27", "Column28", "Column29", "Column30", "Column31", "Column32", "Column33", "Column34", "Column35", "Column36", "Column37", "Column38", "Column39", "Column40", "Column41", "Column42"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"Table Expandido",{"Column2", "Column3", "Column4", "Column5", "Column6", "Column8", "Column9", "Column10", "Column11", "Column13", "Column14", "Column15", "Column18", "Column19", "Column20", "Column21", "Column22"}),
+				    #"Linhas Superiores Removidas" = Table.Skip(#"Outras Colunas Removidas",4),
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(#"Linhas Superiores Removidas", [PromoteAllScalars=true]),
+				    #"Valor Substituído" = Table.ReplaceValue(#"Cabeçalhos Promovidos",null,0,Replacer.ReplaceValue,{"Faturado semana 01", "Faturado semana 02", "Faturado semana 03", "Faturado semana 04"}),
+				    #"Linhas Filtradas1" = Table.SelectRows(#"Valor Substituído", each ([área] <> null)),
+				    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Linhas Filtradas1",{{"Faturado semana 01", type number}, {"Faturado semana 02", type number}, {"Faturado semana 03", type number}, {"Faturado semana 04", type number}}),
+				    #"Personalização Adicionada1" = Table.AddColumn(#"Tipo Alterado1", "Faturado Total", each [Faturado semana 01] + [Faturado semana 02] + [Faturado semana 03] + [Faturado semana 04]),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Personalização Adicionada1",{{"área", "AREA"}, {"Tipo", "TIPO"}, {"Qtd", "QTD"}, {"Orçamento Previsto", "PREVISTO"}, {"Cargo a ser Preenchido", "CARGO"}, {"Empresa", "EMPRESA"}, {"Responsável ", "RESPONSAVEL"}, {"Data de Abertura ", "DATABERTURA"}, {"Data Máxima de Fechamento", "DATAFECHAMENTO"}, {"Nome candidato", "CANDIDATO"}, {"Data de aceite ", "ACEITE"}, {"Salário acordado ", "SALARIO"}, {"Faturado Total", "FATURADO"}}),
+				    #"Outras Colunas Removidas1" = Table.SelectColumns(#"Colunas Renomeadas",{"AREA", "TIPO", "COD", "QTD", "PREVISTO", "CARGO", "EMPRESA", "RESPONSAVEL", "DATABERTURA", "DATAFECHAMENTO", "CANDIDATO", "ACEITE", "SALARIO", "FATURADO"}),
+				    #"Personalização Adicionada2" = Table.AddColumn(#"Outras Colunas Removidas1", "COMPETENCIA", each "01/09/2025"),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Personalização Adicionada2",{{"AREA", type text}, {"TIPO", type text}, {"COD", type text}, {"QTD", type number}, {"PREVISTO", type number}, {"CARGO", type text}, {"EMPRESA", type text}, {"RESPONSAVEL", type text}, {"DATABERTURA", type date}, {"DATAFECHAMENTO", type date}, {"CANDIDATO", type text}, {"ACEITE", type date}, {"SALARIO", type number}, {"FATURADO", type number}, {"COMPETENCIA", type date}}),
+				    #"Texto em Maiúscula" = Table.TransformColumns(#"Tipo Alterado",{{"RESPONSAVEL", Text.Upper, type text}})
+				in
+				    #"Texto em Maiúscula"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

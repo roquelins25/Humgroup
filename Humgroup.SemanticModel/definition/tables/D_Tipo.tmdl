@@ -1,0 +1,23 @@
+table D_Tipo
+	lineageTag: 5c709c48-fa7f-4c7e-9d83-0e04bd74124b
+
+	column TIPO
+		lineageTag: eab28272-8409-47b4-b6b4-f7e515192965
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[TIPO]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Tipo = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[TIPO] )
+				VAR vSET = VALUES( 'Setembro/25'[TIPO] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = 97895bc689f7407d9ba02f9d3d2aab8b
+

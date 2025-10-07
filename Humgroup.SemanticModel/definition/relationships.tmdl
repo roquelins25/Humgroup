@@ -1,0 +1,115 @@
+relationship 41a2ffb2-9774-6de9-f724-344e482e01b2
+	fromColumn: Agosto/25.AREA
+	toColumn: D_Area.AREA
+
+relationship 2b3baf7c-6108-cfad-42e3-5b0795203ad4
+	fromColumn: Setembro/25.AREA
+	toColumn: D_Area.AREA
+
+relationship 7d775089-1233-869e-766d-20c09a42a379
+	toCardinality: many
+	fromColumn: Setembro/25.COD
+	toColumn: D_COD.COD
+
+relationship f19168f2-376c-69d1-5167-e71336656b93
+	toCardinality: many
+	fromColumn: Agosto/25.COD
+	toColumn: D_COD.COD
+
+relationship 7dd7f839-c76a-7f65-0be8-cf91e9416bb7
+	toCardinality: many
+	fromColumn: Setembro/25.RESPONSAVEL
+	toColumn: D_Responsavel.RESPONSAVEL
+
+relationship 5e06e268-fae4-6805-161e-2d2a76cd455e
+	toCardinality: many
+	fromColumn: Agosto/25.RESPONSAVEL
+	toColumn: D_Responsavel.RESPONSAVEL
+
+relationship 181a3022-0d79-c887-fafa-e947d2d8b39e
+	fromColumn: Setembro/25.TIPO
+	toColumn: D_Tipo.TIPO
+
+relationship a5b9d298-64ce-ab70-e020-1076318faea8
+	fromColumn: Agosto/25.TIPO
+	toColumn: D_Tipo.TIPO
+
+relationship 0f64b96c-70b6-2b88-7587-c428d8cb3b15
+	fromColumn: Metas.TIME
+	toColumn: D_Area.AREA
+
+relationship 55bf2765-3393-8f2c-9778-42a1f118af5b
+	toCardinality: many
+	fromColumn: Metas.CONSULTOR
+	toColumn: D_Responsavel.RESPONSAVEL
+
+relationship 79be0b8f-337c-4142-ba87-86da6d51f7b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'CALENDARIO DAX'.Date
+	toColumn: LocalDateTable_c3f2b513-ee7b-4e9b-b740-b22f20d6c5f6.Date
+
+relationship d00e0f7d-8b75-378c-6e0b-57a7bcf74779
+	isActive: false
+	fromColumn: Agosto/25.COMPETENCIA
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 81cd9d1c-1ab4-0473-d134-8d88627b741c
+	isActive: false
+	fromColumn: Setembro/25.COMPETENCIA
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship a1e96948-70a8-9106-53e5-4961b9827900
+	fromColumn: Metas.COMPETENCIA
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 5675ce47-6f2e-8fa5-a57d-f3ff82fe51b4
+	isActive: false
+	fromColumn: Agosto/25.DATAABERTURA
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship f56846d5-be09-36a8-f942-1ef8b3377988
+	isActive: false
+	fromColumn: Setembro/25.DATABERTURA
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 7a9f6cfd-b4f0-58a5-7515-3e09e6d3c079
+	isActive: false
+	fromColumn: Agosto/25.DATAFECHAMENTO
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship cd77e3b4-a552-41b7-9c0e-8c82c536867f
+	isActive: false
+	fromColumn: Setembro/25.DATAFECHAMENTO
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 6f59b7bb-eb6e-a46a-5c09-b03d2ea12b2e
+	fromColumn: Agosto/25.ACEITE
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 47b9639a-c42e-1ee9-2300-a2599d3bb332
+	fromColumn: Setembro/25.ACEITE
+	toColumn: 'CALENDARIO DAX'.Date
+
+relationship 7861488a-0e9d-f3a3-edb9-e58b67f7ef0d
+	toCardinality: many
+	fromColumn: Agosto/25.EMPRESA
+	toColumn: D_Empresa.EMPRESA
+
+relationship f37e6e76-9f15-f85a-bc57-0b1d8def24f6
+	toCardinality: many
+	fromColumn: Setembro/25.EMPRESA
+	toColumn: D_Empresa.EMPRESA
+
+relationship 5ed768c4-62ad-8e62-32d8-6f0a7ded76ad
+	fromColumn: Setembro/25.CARGO
+	toColumn: D_Cargo.CARGO
+
+relationship 76f94783-89ff-b631-350d-ccb3eeca29b4
+	fromColumn: Agosto/25.CARGO
+	toColumn: D_Cargo.CARGO
+
+relationship 1d67cd52-6368-4274-b55c-1e719a402c86
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DataAtualização.'data atualizada'
+	toColumn: LocalDateTable_6822cbf2-1efa-4786-859b-3d15c1621133.Date
+

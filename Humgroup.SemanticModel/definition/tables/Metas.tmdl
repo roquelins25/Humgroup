@@ -1,0 +1,57 @@
+table Metas
+	lineageTag: 0ae18865-f1f7-4536-9a1d-a3e0f866a63e
+
+	column COMPETENCIA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 48fcf6ab-927c-4aa9-a63f-42db5f136194
+		summarizeBy: none
+		sourceColumn: COMPETENCIA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TIME
+		dataType: string
+		lineageTag: 773c9d86-ef5a-4aae-8652-f186091b2bd5
+		summarizeBy: none
+		sourceColumn: TIME
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONSULTOR
+		dataType: string
+		lineageTag: f41d909e-f92d-4895-a2fb-b8068c2dcab5
+		summarizeBy: none
+		sourceColumn: CONSULTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column META
+		dataType: double
+		lineageTag: e580aa62-f126-4af1-8b84-03bb1603a0d9
+		summarizeBy: sum
+		sourceColumn: META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Metas = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(Web.Contents("https://docs.google.com/spreadsheets/d/e/2PACX-1vQjyElJ4C65ZIRwo2DeJwHi-kXZMq7arBYItG2bDm94YSX0UH3scyTfjT65SbJ63w/pub?output=xlsx"), null, true),
+				    Planilha1_Sheet = Fonte{[Item="Planilha1",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Planilha1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"COMPETENCIA", type date}, {"TIME", type text}, {"CONSULTOR", type text}, {"META", type number}}),
+				    #"Linhas Filtradas" = Table.SelectRows(#"Tipo Alterado", each ([COMPETENCIA] <> null)),
+				    #"Texto em Maiúscula" = Table.TransformColumns(#"Linhas Filtradas",{{"CONSULTOR", Text.Upper, type text}})
+				in
+				    #"Texto em Maiúscula"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Exception
+

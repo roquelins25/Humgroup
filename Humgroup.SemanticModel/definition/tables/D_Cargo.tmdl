@@ -1,0 +1,23 @@
+table D_Cargo
+	lineageTag: a8184c41-40e9-4bdd-8965-3781e87459cd
+
+	column CARGO
+		lineageTag: bee575a1-dfe3-41a0-888a-06ae22e60395
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[CARGO]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Cargo = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[CARGO] )
+				VAR vSET = VALUES( 'Setembro/25'[CARGO] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = bb2ca601de254de8b4559f0c226493d6
+

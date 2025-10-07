@@ -1,0 +1,171 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 22.626373375573966
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 847.12087987327823,
+            "y": 828.560132206204
+          },
+          "nodeIndex": "CALENDARIO DAX",
+          "nodeLineageTag": "562696eb-ab98-4658-90c5-b232a8c0b959",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 361.7023820391795
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "47af62e7-c91c-43cf-ba47-f906feef2d36",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 637.44261454494415,
+            "y": 414.32142694123081
+          },
+          "nodeIndex": "Agosto/25",
+          "nodeLineageTag": "8174dc05-942f-4a0c-9848-4a17f555300a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1037.2655687269664,
+            "y": 414.80738545505596
+          },
+          "nodeIndex": "Setembro/25",
+          "nodeLineageTag": "5954f26e-8354-4bef-b77d-474a6ad46067",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 428.78084113488222,
+            "y": 90.992677232169626
+          },
+          "nodeIndex": "D_Area",
+          "nodeLineageTag": "9da0e1d9-cdc3-4b3d-abaf-5a5966880a3e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 6,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 701.55434238485736,
+            "y": 90.99267723216964
+          },
+          "nodeIndex": "D_COD",
+          "nodeLineageTag": "210768e8-aaf2-4bfb-a331-b00a55b65d3d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 7,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 998.21123775349372,
+            "y": 90.992677232169655
+          },
+          "nodeIndex": "D_Empresa",
+          "nodeLineageTag": "450fdf33-4df9-4634-ae48-c87f06287e88",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 1297.3821746083049,
+            "y": 89.735656489082231
+          },
+          "nodeIndex": "D_Responsavel",
+          "nodeLineageTag": "528dc2df-c298-4ed8-9430-92c20a12bf61",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 1568.8119671774305,
+            "y": 89.10714611753852
+          },
+          "nodeIndex": "D_Tipo",
+          "nodeLineageTag": "5c709c48-fa7f-4c7e-9d83-0e04bd74124b",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 200
+        },
+        {
+          "location": {
+            "x": 1754.76434921661,
+            "y": 409.07722817396188
+          },
+          "nodeIndex": "Metas",
+          "nodeLineageTag": "0ae18865-f1f7-4536-9a1d-a3e0f866a63e",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1827.5848643779198,
+            "y": 88.3162411693702
+          },
+          "nodeIndex": "D_Cargo",
+          "nodeLineageTag": "a8184c41-40e9-4bdd-8965-3781e87459cd",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0,
+          "expandedHeight": 200
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 79.553182037699813,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

@@ -1,0 +1,23 @@
+table D_Area
+	lineageTag: 9da0e1d9-cdc3-4b3d-abaf-5a5966880a3e
+
+	column AREA
+		lineageTag: bbb1bfab-81dd-402e-8cb4-198b8a951484
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[AREA]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Area = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[AREA] )
+				VAR vSET = VALUES( 'Setembro/25'[AREA] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = de27f6c37f4948bf8f0e6cbb4562b3b8
+

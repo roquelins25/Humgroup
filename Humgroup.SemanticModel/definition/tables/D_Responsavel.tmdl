@@ -1,0 +1,23 @@
+table D_Responsavel
+	lineageTag: 528dc2df-c298-4ed8-9430-92c20a12bf61
+
+	column RESPONSAVEL
+		lineageTag: eaa21ea1-9c7c-4f02-9629-b04c550814b7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Agosto/25[RESPONSAVEL]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition D_Responsavel = calculated
+		mode: import
+		source =
+				
+				VAR vAGO = VALUES( 'Agosto/25'[RESPONSAVEL] )
+				VAR vSET = VALUES( 'Setembro/25'[RESPONSAVEL] )
+				
+				RETURN
+				DISTINCT( UNION( vAGO, vSET ) )
+
+	annotation PBI_Id = ad6202ffad0c4ad79a5d843f9af8fa63
+
