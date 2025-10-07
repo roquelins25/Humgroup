@@ -1,9 +1,2 @@
 EVALUATE
-VAR vDATA = 
-SUMMARIZECOLUMNS(
-    D_COD[COD],
-    "@Abertura", [MAX Data Abertura],
-    "@Aceite", [Aceite]
-)
-RETURN
-DISTINCT( vDATA )
+

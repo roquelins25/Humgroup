@@ -15,9 +15,10 @@ table D_Tipo
 				
 				VAR vAGO = VALUES( 'Agosto/25'[TIPO] )
 				VAR vSET = VALUES( 'Setembro/25'[TIPO] )
+				VAR vOUT = VALUES( 'Outubro/25'[TIPO] )
 				
 				RETURN
-				DISTINCT( UNION( vAGO, vSET ) )
+				DISTINCT( UNION( vAGO, vSET, vOUT ) )
 
 	annotation PBI_Id = 97895bc689f7407d9ba02f9d3d2aab8b
 

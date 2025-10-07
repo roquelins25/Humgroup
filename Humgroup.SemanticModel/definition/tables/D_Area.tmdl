@@ -15,9 +15,10 @@ table D_Area
 				
 				VAR vAGO = VALUES( 'Agosto/25'[AREA] )
 				VAR vSET = VALUES( 'Setembro/25'[AREA] )
+				VAR vOUT = VALUES( 'Outubro/25'[AREA] )
 				
 				RETURN
-				DISTINCT( UNION( vAGO, vSET ) )
+				DISTINCT( UNION( vAGO, vSET, vOUT ) )
 
 	annotation PBI_Id = de27f6c37f4948bf8f0e6cbb4562b3b8
 

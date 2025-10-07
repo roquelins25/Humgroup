@@ -15,9 +15,10 @@ table D_Cargo
 				
 				VAR vAGO = VALUES( 'Agosto/25'[CARGO] )
 				VAR vSET = VALUES( 'Setembro/25'[CARGO] )
+				VAR vOUT = VALUES( 'Outubro/25'[CARGO] )
 				
 				RETURN
-				DISTINCT( UNION( vAGO, vSET ) )
+				DISTINCT( UNION( vAGO, vSET, vOUT ) )
 
 	annotation PBI_Id = bb2ca601de254de8b4559f0c226493d6
 

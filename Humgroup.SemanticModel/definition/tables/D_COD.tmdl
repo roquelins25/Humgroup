@@ -14,10 +14,11 @@ table D_COD
 		source =
 				
 				VAR vAGO = VALUES( 'Agosto/25'[COD] )
-				VAR vSET = VALUES( 'Setembro/25'[QTD] )
+				VAR vSET = VALUES( 'Setembro/25'[COD] )
+				VAR vOUT = VALUES( 'Outubro/25'[COD] )
 				
 				RETURN
-				DISTINCT( UNION( vAGO, vSET ) )
+				DISTINCT( UNION( vAGO, vSET, vOUT ) )
 
 	annotation PBI_Id = 4453947832534aef85be02230ad4d731
 

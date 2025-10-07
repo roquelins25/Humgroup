@@ -5,9 +5,10 @@ table _Medidas
 			
 			VAR vSET =  CALCULATE( SUM( 'Setembro/25'[PREVISTO] ) , USERELATIONSHIP( 'Setembro/25'[COMPETENCIA] , 'CALENDARIO DAX'[Date] ) )
 			VAR vAGOS = CALCULATE( SUM( 'Agosto/25'[PREVISTO] ) , USERELATIONSHIP( 'Agosto/25'[COMPETENCIA] , 'CALENDARIO DAX'[Date] ) )
+			VAR vOUT = CALCULATE( SUM( 'Outubro/25'[PREVISTO] ) , USERELATIONSHIP( 'Outubro/25'[COMPETENCIA] , 'CALENDARIO DAX'[Date] ) )
 			
 			RETURN
-			vSET + vAGOS
+			vSET + vAGOS + vOUT
 		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
 		lineageTag: eac3a120-a42e-4aa2-8b6c-5d6c3ba747b4
 
@@ -17,9 +18,10 @@ table _Medidas
 			
 			VAR vset = CALCULATE( COUNTROWS( 'Setembro/25' ), USERELATIONSHIP( 'CALENDARIO DAX'[Date], 'Setembro/25'[COMPETENCIA] ) )
 			VAR vAgos = CALCULATE( COUNTROWS( 'Agosto/25' ) , USERELATIONSHIP( 'CALENDARIO DAX'[Date], 'Agosto/25'[COMPETENCIA] ) )
+			VAR vOut = CALCULATE( COUNTROWS( 'Outubro/25' ) , USERELATIONSHIP( 'CALENDARIO DAX'[Date], 'Outubro/25'[COMPETENCIA] ) )
 			
 			RETURN
-			vset + vAgos
+			vset + vAgos + vOut
 		formatString: 0
 		lineageTag: 1a2c738b-d209-4e9a-83f5-2a92548b76c0
 
@@ -35,9 +37,10 @@ table _Medidas
 			
 			VAR vSET = SUM( 'Setembro/25'[FATURADO] )
 			VAR vAGOS = SUM( 'Agosto/25'[FATURADO] )
+			VAR vOUT = SUM( 'Outubro/25'[FATURADO] )
 			
 			RETURN
-			vSET + vAGOS
+			vSET + vAGOS + vOUT
 		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
 		lineageTag: 2fe6a7be-2c70-4004-ac4b-a5256a119f45
 
@@ -88,9 +91,10 @@ table _Medidas
 			
 			VAR vSET = MAX( 'Setembro/25'[DATABERTURA] )
 			VAR vAGO = MAX( 'Agosto/25'[DATAABERTURA] )
+			VAR vOUT = MAX( 'Outubro/25'[DATABERTURA] )
 			
 			RETURN
-			vSET + vAGO
+			vSET + vAGO + vOUT
 		formatString: Short Date
 		lineageTag: 7a6cfe08-19a1-44c9-b510-7f92455dd9dc
 
@@ -98,9 +102,10 @@ table _Medidas
 			
 			VAR vSET = MAX( 'Setembro/25'[DATAFECHAMENTO] )
 			VAR vAGO = MAX( 'Agosto/25'[DATAFECHAMENTO] )
+			VAR vOUT = MAX( 'Outubro/25'[DATAFECHAMENTO] )
 			
 			RETURN
-			vSET + vAGO
+			vSET + vAGO + vOUT
 		formatString: Short Date
 		lineageTag: 41c2a255-9b21-4b09-813e-46f69978b489
 
@@ -113,8 +118,9 @@ table _Medidas
 			    D_COD[COD],
 			    "@DIAS", (VAR vSET = MAX('Setembro/25'[Diff] )
 			              VAR vAGO = MAX('Setembro/25'[Diff] )
+			              VAR vOUT = MAX('Agosto/25'[Diff] )
 			              RETURN
-			              vSET + vAGO )
+			              vSET + vAGO + vOUT)
 			), [@DIAS] )
 			
 			RETURN

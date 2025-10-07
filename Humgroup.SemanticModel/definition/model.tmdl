@@ -18,7 +18,7 @@ queryGroup Total
 
 	annotation PBI_QueryGroupOrder = 2
 
-annotation PBI_QueryOrder = ["Consulta2025","Fev/25","Março/25","Abril/25","Maio/25","Junho/25","Julho/25","Agosto/25","T_Março/25","T_Abril/25","T_Maio/25","T_Junho/25","T_Julho/25","T_Agosto/25","T_2025","_Medidas","Dez/24","Setembro/25","H_2025","Metas","DataAtualização"]
+annotation PBI_QueryOrder = ["Consulta2025","Agosto/25","_Medidas","Setembro/25","Metas","DataAtualização","Outubro/25"]
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
@@ -39,6 +39,7 @@ ref table LocalDateTable_c3f2b513-ee7b-4e9b-b740-b22f20d6c5f6
 ref table D_Cargo
 ref table DataAtualização
 ref table LocalDateTable_6822cbf2-1efa-4786-859b-3d15c1621133
+ref table Outubro/25
 
 ref cultureInfo pt-BR
 
