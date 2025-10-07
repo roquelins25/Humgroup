@@ -1,0 +1,6 @@
+/// Função de Faturamento
+function fnFATURADO =
+		( a:numeric ) =>
+		        SUM( a )
+	lineageTag: 79abe400-bf5a-466d-b26a-876452f26a5e
+

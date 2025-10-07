@@ -1,2 +1,5 @@
-EVALUATE
-
+DEFINE
+    /// Função de Faturamento
+    FUNCTION  fnFATURADO = ( a:numeric ) =>
+        SUM( a )
+    
